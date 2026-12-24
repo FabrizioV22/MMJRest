@@ -14,7 +14,7 @@ export function LoginModule() {
     setError('')
     try {
       await authService.login(email, password)
-    } catch (err) {
+    } catch {
       setError('Credenciales inválidas o cuenta no registrada.')
     } finally {
       setIsLoading(false)

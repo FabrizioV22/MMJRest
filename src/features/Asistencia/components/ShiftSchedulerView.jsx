@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { Calendar, Plus, Trash2, Clock, User, Filter, Sparkles, CheckCircle2 } from 'lucide-react'
+import { Calendar, Plus, Trash2 } from 'lucide-react'
 import { AddShiftModal } from './AddShiftModal'
 
 const DIAS_SEMANA = [

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { MapPin, Navigation, Loader2, CheckCircle2, Coffee, LogOut, Clock, Smartphone, Monitor } from 'lucide-react'
+import { MapPin, Navigation, Loader2, CheckCircle2, Smartphone, Monitor } from 'lucide-react'
 import { getCurrentPosition, calculateDistanceMeters } from '../../../utils/geolocation'
 import { formatLimaTime } from '../../../utils/dateUtils'
 
@@ -29,28 +29,23 @@ export function MobilePunchCard({
 
   let nextAction = 'INGRESO'
   let nextLabel = 'Registrar Ingreso'
-  let nextIcon = Clock
   let nextBg = 'bg-[#A80F14] hover:bg-[#7F0C10]'
 
   if (!hasIngreso) {
     nextAction = 'INGRESO'
     nextLabel = 'Registrar Ingreso'
-    nextIcon = Clock
     nextBg = 'bg-[#A80F14] hover:bg-[#7F0C10]'
   } else if (!hasInicioRef) {
     nextAction = 'INICIO_REFRIGERIO'
     nextLabel = 'Salida a Refrigerio'
-    nextIcon = Coffee
     nextBg = 'bg-amber-700 hover:bg-amber-800'
   } else if (!hasFinRef) {
     nextAction = 'FIN_REFRIGERIO'
     nextLabel = 'Retorno de Refrigerio'
-    nextIcon = Coffee
     nextBg = 'bg-emerald-700 hover:bg-emerald-800'
   } else if (!hasSalida) {
     nextAction = 'SALIDA'
     nextLabel = 'Registrar Salida de Jornada'
-    nextIcon = LogOut
     nextBg = 'bg-[#3A0F0F] hover:bg-[#211716]'
   } else {
     nextAction = 'COMPLETADO'

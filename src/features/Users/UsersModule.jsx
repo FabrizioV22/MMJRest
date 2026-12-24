@@ -34,7 +34,7 @@ export function UsersModule() {
           try {
             const userSedes = await userService.getSedesDelUsuario(u.id)
             sedesMap[u.id] = userSedes.map(s => s.id)
-          } catch (e) {
+          } catch {
             sedesMap[u.id] = []
           }
         })
@@ -68,7 +68,7 @@ export function UsersModule() {
       setUsers(users.map(u => u.id === userId ? { ...u, roles: newRoles } : u))
       await userService.updateUser(userId, { roles: newRoles })
       toast.success(`Roles actualizados correctamente.`)
-    } catch (err) {
+    } catch {
       toast.error("Error actualizando roles")
       loadUsersAndSedes()
     }
@@ -81,7 +81,7 @@ export function UsersModule() {
       setUsers(users.map(u => u.id === userId ? { ...u, activo: newStatus } : u))
       await userService.updateUser(userId, { activo: newStatus })
       toast.info(`Usuario "${userName || 'Personal'}" ${newStatus ? 'reactivado' : 'desactivado'}.`)
-    } catch (err) {
+    } catch {
       toast.error("Error actualizando estado del usuario")
       loadUsersAndSedes()
     }
@@ -104,7 +104,7 @@ export function UsersModule() {
         await userService.asignarSede(userId, sedeId)
         toast.success("Sede asignada correctamente")
       }
-    } catch (err) {
+    } catch {
       toast.error("Error al modificar asignación de sede")
       loadUsersAndSedes()
     }

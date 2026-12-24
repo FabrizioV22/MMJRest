@@ -231,7 +231,7 @@ export function AsistenciaModule() {
       await asistenciaService.eliminarTurnoProgramado(shiftId)
       toast.info('Turno eliminado.')
       await loadData()
-    } catch (err) {
+    } catch {
       toast.error('Error al eliminar turno.')
     } finally {
       setIsSubmitting(false)
@@ -251,7 +251,7 @@ export function AsistenciaModule() {
       setJustifyItem(null)
       setJustifyObs('')
       await loadData()
-    } catch (err) {
+    } catch {
       toast.error('Error al guardar justificación.')
     } finally {
       setIsSubmitting(false)

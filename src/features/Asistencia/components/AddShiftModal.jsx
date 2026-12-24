@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { createPortal } from 'react-dom'
-import { X, Calendar, Plus, Loader2, Sparkles, Clock, Check } from 'lucide-react'
+import { X, Calendar, Plus, Loader2, Sparkles, Check } from 'lucide-react'
 
 const DIAS_SEMANA = [
   { id: 1, label: 'Lunes', short: 'Lun' },

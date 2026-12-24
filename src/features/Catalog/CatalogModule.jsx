@@ -141,8 +141,6 @@ export function CatalogModule() {
   })
 
   // --- THEME PALETTE FOR LEVELS ---
-  const currentLevel = activeProductId ? 'kardex' : activeCategoryId ? 'product' : activeAreaId ? 'category' : 'area'
-  
   const levelTheme = {
     area:     { accent: '#A80F14', accentLight: '#FFF9F0', accentBorder: '#D6A24A', label: 'Áreas' },
     category: { accent: '#3A0F0F', accentLight: '#F8EEDF', accentBorder: '#E7C77A', label: 'Categorías' },
@@ -237,7 +235,7 @@ export function CatalogModule() {
       else await catalogService.createCategory({ nombre: catForm.nombre.toUpperCase(), area_id: catForm.area_id })
       toast.success(isEditMode ? 'Categoría actualizada' : 'Categoría creada')
       await fetchData(); cancelView()
-    } catch (error) { toast.error('Error guardando categoría.') } finally { setIsSubmitting(false) }
+    } catch { toast.error('Error guardando categoría.') } finally { setIsSubmitting(false) }
   }
 
   // --- CRUD PRODUCTOS ---

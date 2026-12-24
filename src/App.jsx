@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { Layout } from './components/Layout'
 import { LoginModule } from './features/Auth/LoginModule'
@@ -35,6 +35,9 @@ function AppRoutes() {
   }
 
   const userRoles = userProfile?.roles || []
+  const allowedRoutes = APP_ROUTES.filter(route => route.allowedRoles.some(r => userRoles.includes(r)))
+  const hasRootAccess = allowedRoutes.some(route => route.path === '/')
+  const defaultRoute = allowedRoutes[0]?.path || '/asistencia'
 
   return (
     <BrowserRouter>
@@ -42,7 +45,10 @@ function AppRoutes() {
         <Layout>
           <Suspense fallback={<ModuleLoader />}>
             <Routes>
-              {APP_ROUTES.filter(route => route.allowedRoles.some(r => userRoles.includes(r))).map(route => {
+              {!hasRootAccess && allowedRoutes.length > 0 && (
+                <Route path="/" element={<Navigate to={defaultRoute} replace />} />
+              )}
+              {allowedRoutes.map(route => {
                 const Element = route.component;
                 return (
                   <Route 

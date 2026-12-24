@@ -8,7 +8,7 @@ const fmt = (n) => Number(n || 0).toLocaleString('es-PE', { minimumFractionDigit
  */
 export function CierrePanel({
   turno, isAdmin,
-  totalEfectivo = 0, totalDigitales = 0, totalGastos = 0, totalPropinas = 0, totalIngresosExtra = 0,
+  totalEfectivo = 0, totalDigitales = 0,
   ventasPOS = 0, ventasEfectivo = 0, montoEsperado = 0, diferencia = 0,
   extrasEfectivo = 0, extrasDigital = 0,
   gastosEfectivo = 0, gastosDigital = 0,
